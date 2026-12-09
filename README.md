@@ -20,3 +20,7 @@ Co-authored-by: Example Contributor <12345678+example-user@users.noreply.github.
 ```
 
 Replace the example name and address with the contributor’s details. If you are committing in GitHub’s web editor, put the summary on the first line and the co-author trailer in the extended description.
+
+## Verify the trailers before merging
+
+Run `git log -1 --format=%B | git interpret-trailers --parse` while the co-authored commit is checked out. The output should include one `Co-authored-by` entry per contributor. If you squash the pull request, check the proposed squash commit message and preserve those entries there too.
